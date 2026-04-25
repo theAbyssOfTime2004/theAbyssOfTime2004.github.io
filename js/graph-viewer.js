@@ -60,28 +60,36 @@ function renderGraph(mount, data) {
   function fitToView() {
     const bbox = g.node().getBBox();
     if (!bbox.width || !bbox.height) return;
-    const pad = 30;
+    const pad = 40;
     const scale = Math.min(
       (width  - pad * 2) / bbox.width,
       (height - pad * 2) / bbox.height,
-      1.5
+      3
     );
     const tx = (width  - bbox.width  * scale) / 2 - bbox.x * scale;
     const ty = (height - bbox.height * scale) / 2 - bbox.y * scale;
-    svg.transition().duration(500)
+    svg.transition().duration(600)
       .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
+    console.log(`[graph-viewer] fit: bbox=${Math.round(bbox.width)}x${Math.round(bbox.height)}, scale=${scale.toFixed(2)}`);
   }
 
   const links = data.links.map((l) => ({ ...l }));
   const nodes = data.nodes.map((n) => ({ ...n }));
 
+  // Force tuning scales with node count so big vaults still cluster tightly
+  const n = nodes.length;
+  const centerPull = Math.min(0.3, 0.05 + n / 1500);
+
   const sim = d3.forceSimulation(nodes)
-    .force("link",    d3.forceLink(links).id((d) => d.id).distance(28).strength(1))
-    .force("charge",  d3.forceManyBody().strength(-30).distanceMax(220))
+    .alphaDecay(0.015)
+    .force("link",    d3.forceLink(links).id((d) => d.id).distance(20).strength(1.2))
+    .force("charge",  d3.forceManyBody().strength(-15).distanceMax(150))
     .force("center",  d3.forceCenter(width / 2, height / 2))
-    .force("x",       d3.forceX(width / 2).strength(0.08))
-    .force("y",       d3.forceY(height / 2).strength(0.08))
-    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 1.5));
+    .force("x",       d3.forceX(width / 2).strength(centerPull))
+    .force("y",       d3.forceY(height / 2).strength(centerPull))
+    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 1));
+
+  console.log(`[graph-viewer v2] ${n} nodes, ${links.length} links, centerPull=${centerPull}`);
 
   const link = g.append("g")
     .attr("stroke", PALETTE.border)
