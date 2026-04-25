@@ -52,28 +52,44 @@ function renderGraph(mount, data) {
 
   const g = svg.append("g");
 
-  svg.call(
-    d3.zoom()
-      .scaleExtent([0.2, 4])
-      .on("zoom", (e) => g.attr("transform", e.transform))
-  );
+  const zoom = d3.zoom()
+    .scaleExtent([0.2, 4])
+    .on("zoom", (e) => g.attr("transform", e.transform));
+  svg.call(zoom);
+
+  function fitToView() {
+    const bbox = g.node().getBBox();
+    if (!bbox.width || !bbox.height) return;
+    const pad = 30;
+    const scale = Math.min(
+      (width  - pad * 2) / bbox.width,
+      (height - pad * 2) / bbox.height,
+      1.5
+    );
+    const tx = (width  - bbox.width  * scale) / 2 - bbox.x * scale;
+    const ty = (height - bbox.height * scale) / 2 - bbox.y * scale;
+    svg.transition().duration(500)
+      .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
+  }
 
   const links = data.links.map((l) => ({ ...l }));
   const nodes = data.nodes.map((n) => ({ ...n }));
 
   const sim = d3.forceSimulation(nodes)
-    .force("link",   d3.forceLink(links).id((d) => d.id).distance(50).strength(0.6))
-    .force("charge", d3.forceManyBody().strength(-80))
-    .force("center", d3.forceCenter(width / 2, height / 2))
-    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 2));
+    .force("link",    d3.forceLink(links).id((d) => d.id).distance(28).strength(1))
+    .force("charge",  d3.forceManyBody().strength(-30).distanceMax(220))
+    .force("center",  d3.forceCenter(width / 2, height / 2))
+    .force("x",       d3.forceX(width / 2).strength(0.08))
+    .force("y",       d3.forceY(height / 2).strength(0.08))
+    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 1.5));
 
   const link = g.append("g")
     .attr("stroke", PALETTE.border)
-    .attr("stroke-opacity", 0.6)
+    .attr("stroke-opacity", 0.9)
     .selectAll("line")
     .data(links)
     .join("line")
-    .attr("stroke-width", 0.8);
+    .attr("stroke-width", 1.1);
 
   const node = g.append("g")
     .selectAll("circle")
@@ -137,6 +153,10 @@ function renderGraph(mount, data) {
     label.attr("x", (d) => d.x).attr("y", (d) => d.y);
   });
 
+  sim.on("end", fitToView);
+  // Fallback in case "end" never fires for big graphs
+  setTimeout(fitToView, 2500);
+
   // Stats overlay
   const stats = data.stats || { node_count: nodes.length, link_count: links.length };
   d3.select(mount).append("div")
@@ -153,7 +173,7 @@ function renderGraph(mount, data) {
 }
 
 function nodeRadius(d) {
-  return 2.5 + Math.sqrt((d.degree || 0)) * 1.2;
+  return 3.5 + Math.sqrt((d.degree || 0)) * 1.6;
 }
 
 function buildAdjacency(links) {
