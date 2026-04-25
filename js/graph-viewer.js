@@ -60,17 +60,16 @@ function renderGraph(mount, data) {
   function fitToView() {
     const bbox = g.node().getBBox();
     if (!bbox.width || !bbox.height) return;
-    const pad = 40;
-    const scale = Math.min(
-      (width  - pad * 2) / bbox.width,
-      (height - pad * 2) / bbox.height,
-      3
-    );
-    const tx = (width  - bbox.width  * scale) / 2 - bbox.x * scale;
-    const ty = (height - bbox.height * scale) / 2 - bbox.y * scale;
-    svg.transition().duration(600)
-      .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
-    console.log(`[graph-viewer] fit: bbox=${Math.round(bbox.width)}x${Math.round(bbox.height)}, scale=${scale.toFixed(2)}`);
+    const pad = 30;
+    const vbX = bbox.x - pad;
+    const vbY = bbox.y - pad;
+    const vbW = bbox.width  + pad * 2;
+    const vbH = bbox.height + pad * 2;
+    svg.transition().duration(500)
+      .attr("viewBox", `${vbX} ${vbY} ${vbW} ${vbH}`);
+    // Reset any previous zoom transform
+    svg.call(zoom.transform, d3.zoomIdentity);
+    console.log(`[graph-viewer] fit viewBox: ${Math.round(vbW)}x${Math.round(vbH)} at (${Math.round(vbX)},${Math.round(vbY)})`);
   }
 
   const links = data.links.map((l) => ({ ...l }));
