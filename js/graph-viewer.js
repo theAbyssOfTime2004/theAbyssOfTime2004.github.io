@@ -75,20 +75,18 @@ function renderGraph(mount, data) {
   const links = data.links.map((l) => ({ ...l }));
   const nodes = data.nodes.map((n) => ({ ...n }));
 
-  // Force tuning scales with node count so big vaults still cluster tightly
   const n = nodes.length;
-  const centerPull = Math.min(0.3, 0.05 + n / 1500);
 
   const sim = d3.forceSimulation(nodes)
-    .alphaDecay(0.015)
-    .force("link",    d3.forceLink(links).id((d) => d.id).distance(20).strength(1.2))
-    .force("charge",  d3.forceManyBody().strength(-15).distanceMax(150))
+    .alphaDecay(0.02)
+    .force("link",    d3.forceLink(links).id((d) => d.id).distance(40).strength(0.7))
+    .force("charge",  d3.forceManyBody().strength(-90).distanceMax(300))
     .force("center",  d3.forceCenter(width / 2, height / 2))
-    .force("x",       d3.forceX(width / 2).strength(centerPull))
-    .force("y",       d3.forceY(height / 2).strength(centerPull))
-    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 1));
+    .force("x",       d3.forceX(width / 2).strength(0.05))
+    .force("y",       d3.forceY(height / 2).strength(0.05))
+    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 2));
 
-  console.log(`[graph-viewer v2] ${n} nodes, ${links.length} links, centerPull=${centerPull}`);
+  console.log(`[graph-viewer v3] ${n} nodes, ${links.length} links`);
 
   const link = g.append("g")
     .attr("stroke", PALETTE.border)
@@ -180,7 +178,7 @@ function renderGraph(mount, data) {
 }
 
 function nodeRadius(d) {
-  return 3.5 + Math.sqrt((d.degree || 0)) * 1.6;
+  return 2.5 + Math.sqrt((d.degree || 0)) * 1.0;
 }
 
 function buildAdjacency(links) {
