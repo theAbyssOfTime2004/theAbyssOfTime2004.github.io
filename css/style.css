@@ -1379,3 +1379,80 @@ h3 {
         font-size: 11px;
     }
 }
+
+/* ============================================================
+   Vault graph viewer
+   ============================================================ */
+.vault-graph-container {
+  position: relative;
+  width: 100%;
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+
+#vault-graph {
+  position: relative;
+  width: 100%;
+  min-height: 560px;
+}
+
+.vault-graph-svg {
+  display: block;
+  width: 100%;
+  height: 560px;
+  background: transparent;
+}
+
+.graph-stats {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.graph-stats span {
+  color: var(--color-accent);
+}
+
+.graph-legend {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+.graph-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.graph-legend-item i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.graph-error {
+  padding: 2rem;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-accent-orange, #e0c088);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .vault-graph-svg,
+  #vault-graph { min-height: 400px; height: 400px; }
+  .graph-legend { font-size: 9px; gap: 6px; }
+}
