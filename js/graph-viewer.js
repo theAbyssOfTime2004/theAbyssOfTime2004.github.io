@@ -6,7 +6,8 @@ const GRAPH_URL =
 
 const PALETTE = {
   bg:        "#1c1528",
-  border:    "#3d3050",
+  link:      "#6a5a82",   // edge color — visibly lighter than bg
+  linkHi:    "#a8ad7a",   // hover edge
   text:      "#a8a6a0",
   textDim:   "#6a6862",
   accent:    "#a8ad7a",
@@ -78,23 +79,23 @@ function renderGraph(mount, data) {
   const n = nodes.length;
 
   const sim = d3.forceSimulation(nodes)
-    .alphaDecay(0.02)
-    .force("link",    d3.forceLink(links).id((d) => d.id).distance(40).strength(0.7))
-    .force("charge",  d3.forceManyBody().strength(-90).distanceMax(300))
+    .alphaDecay(0.018)
+    .force("link",    d3.forceLink(links).id((d) => d.id).distance(55).strength(0.8))
+    .force("charge",  d3.forceManyBody().strength(-150).distanceMax(400))
     .force("center",  d3.forceCenter(width / 2, height / 2))
-    .force("x",       d3.forceX(width / 2).strength(0.05))
-    .force("y",       d3.forceY(height / 2).strength(0.05))
-    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 2));
+    .force("x",       d3.forceX(width / 2).strength(0.04))
+    .force("y",       d3.forceY(height / 2).strength(0.04))
+    .force("collide", d3.forceCollide().radius((d) => nodeRadius(d) + 3));
 
-  console.log(`[graph-viewer v3] ${n} nodes, ${links.length} links`);
+  console.log(`[graph-viewer v4] ${n} nodes, ${links.length} links`);
 
   const link = g.append("g")
-    .attr("stroke", PALETTE.border)
-    .attr("stroke-opacity", 0.9)
+    .attr("stroke", PALETTE.link)
+    .attr("stroke-opacity", 0.7)
     .selectAll("line")
     .data(links)
     .join("line")
-    .attr("stroke-width", 1.1);
+    .attr("stroke-width", 1.4);
 
   const node = g.append("g")
     .selectAll("circle")
@@ -133,10 +134,10 @@ function renderGraph(mount, data) {
         );
       link
         .attr("stroke", (l) =>
-          l.source.id === d.id || l.target.id === d.id ? PALETTE.accent : PALETTE.border
+          l.source.id === d.id || l.target.id === d.id ? PALETTE.linkHi : PALETTE.link
         )
         .attr("stroke-opacity", (l) =>
-          l.source.id === d.id || l.target.id === d.id ? 1 : 0.1
+          l.source.id === d.id || l.target.id === d.id ? 1 : 0.08
         );
       label
         .style("opacity", (n) => (n.id === d.id || neighbors.has(n.id) ? 1 : 0))
@@ -144,7 +145,7 @@ function renderGraph(mount, data) {
     })
     .on("mouseout", () => {
       node.attr("opacity", 1).attr("fill", (n) => PALETTE.groups[n.group] || PALETTE.groups.other);
-      link.attr("stroke", PALETTE.border).attr("stroke-opacity", 0.6);
+      link.attr("stroke", PALETTE.link).attr("stroke-opacity", 0.7);
       label.style("opacity", 0);
     });
 
