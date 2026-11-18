@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Projects by Mai Đăng — LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
+  <meta name="description" content="Projects by Mai Đăng: LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
   <meta name="author" content="Mai Đăng">
   <link rel="canonical" href="https://theabyssoftime2004.github.io/Projects/index.html">
 
@@ -11,7 +11,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TheAbyssOfTime">
   <meta property="og:title" content="Projects | TheAbyssOfTime">
-  <meta property="og:description" content="Projects by Mai Đăng — LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
+  <meta property="og:description" content="Projects by Mai Đăng: LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
   <meta property="og:url" content="https://theabyssoftime2004.github.io/Projects/index.html">
   <meta name="twitter:card" content="summary">
   <title>Projects | TheAbyssOfTime</title>
@@ -52,15 +52,15 @@
         <div class="content-block">
           <ul class="jl-list">
             <li>
-              <strong>Test-time SDPO for Code Generation (B.Sc. thesis)</strong> — 
+              <strong>Test-time SDPO for Code Generation (B.Sc. thesis)</strong>: 
               Extends Self-Distillation Policy Optimization to test time for LLM code generation:
               the model learns from rich execution feedback (runtime errors, failing tests) instead of a single scalar reward.
               <a href="https://github.com/theAbyssOfTime2004/thesis-ttt-sdpo" target="_blank">[GitHub]</a>
             </li>
             <li>
-              <strong>Latent Manifold Detector</strong> — 
+              <strong>Latent Manifold Detector</strong>: 
               Training-free AI-generated image detector using VAE reconstruction error gap.
-              Based on ReGap paper — computes Δe between original and structurally edited images 
+              Based on the ReGap paper: computes Δe between original and structurally edited images 
               (inpainting, semantic edits). SDXL inpaint pipeline, MSE/LPIPS metrics. 
               Streamlit UI with heatmap visualization.
               <em>(private repo)</em>
@@ -75,26 +75,26 @@
         <div class="content-block">
           <ul class="jl-list">
             <li>
-              <strong>Shiki — Approval-gated Business Agent</strong> — 
+              <strong>Shiki (Approval-gated Business Agent)</strong>: 
               LangGraph agent that turns business requests (sales reports, lead follow-ups) into verified drafts from company data.
               Server-enforced tool permissions via an MCP tool server, PII masking, prompt-injection guardrails,
               human-in-the-loop approval for every side-effecting action, and an eval suite. <em>Work in progress.</em>
               <a href="https://github.com/theAbyssOfTime2004/Simple_Business_AI_Agent" target="_blank">[GitHub]</a>
             </li>
             <li>
-              <strong>Viettel AI Race — PDF Parsing &amp; Document QnA</strong> — 
+              <strong>Viettel AI Race (PDF Parsing &amp; Document QnA)</strong>: 
               Layout-aware OCR pipeline (Dots.OCR) converting PDFs to structured Markdown with tables and formulas,
               bbox-guided table/image merging, plus a RAG pipeline answering questions over the parsed documents.
               <em>~85% on the private test</em>.
               <a href="https://github.com/theAbyssOfTime2004/Viettel-AI-Race" target="_blank">[GitHub]</a>
             </li>
             <li>
-              <strong>DataMate — Zalo AI Challenge 2026</strong> — 
+              <strong>DataMate (Zalo AI Challenge 2026)</strong>: 
               Offline question-answering agent over messy Vietnamese shop data (CSV, Excel, SQLite).
               <a href="https://github.com/theAbyssOfTime2004/DataMate" target="_blank">[GitHub]</a>
             </li>
             <li>
-              <strong>Multi-Modal AI Chat</strong> — 
+              <strong>Multi-Modal AI Chat</strong>: 
               FastAPI backend supporting 3 modes: text chat, image analysis (GPT-4o-mini vision), 
               and CSV data analysis via LlamaIndex PandasQueryEngine.
               Redis for conversation persistence. Natural language → Pandas operations.
@@ -110,13 +110,13 @@
         <div class="content-block">
           <ul class="jl-list">
             <li>
-              <strong>Fact-based VQA on Qwen3-VL</strong> — 
+              <strong>Fact-based VQA on Qwen3-VL</strong>: 
               LoRA fine-tuning and evaluation of Qwen3-VL-8B on FVQA, where each question is grounded in a real
               knowledge graph (225k DBpedia / ConceptNet / WebChild triples) traversed with BFS / shortest-path instead of embedding retrieval.
               <a href="https://github.com/theAbyssOfTime2004/Vi-VQA" target="_blank">[GitHub]</a>
             </li>
             <li>
-              <strong>Face Liveness Detection</strong> — 
+              <strong>Face Liveness Detection</strong>: 
               Multi-stage anti-spoofing pipeline: quality gate (blur, head pose) → SCRFD face detection &amp; alignment →
               ensemble of a global branch (MiniFASNetV2) and a pixel-wise local branch (DeepPixBiS), with optional blink detection for video. ONNX inference.
               <a href="https://github.com/theAbyssOfTime2004/face-spoofing-detection" target="_blank">[GitHub]</a>
@@ -131,7 +131,7 @@
         <div class="content-block">
           <ul class="jl-list">
             <li>
-              <strong>Lichess Feature Store</strong> — 
+              <strong>Lichess Feature Store</strong>: 
               End-to-end lakehouse + feature store on the Lichess open database: Delta Lake medallion layers on MinIO, Trino,
               point-in-time-correct features, Redis online store behind a FastAPI feature API, Kafka streaming,
               IsolationForest cheat detection. Airflow, Terraform, GKE, Prometheus + Grafana.
@@ -148,13 +148,13 @@
         <div class="content-block">
           <ul class="jl-list">
             <li>
-              <strong>EEG Mental State Classification</strong> — 
+              <strong>EEG Mental State Classification</strong>: 
               ML pipeline for classifying EEG signals to detect driver mental states (focused / unfocused / drowsy). 
               CNN, SVM, XGBoost comparison. <em>86.78% accuracy</em>.
               <a href="https://github.com/theAbyssOfTime2004/eeg_data_classification" target="_blank">[GitHub]</a>
             </li>
             <li>
-              <strong>Sentiment Analysis Pipeline</strong> — 
+              <strong>Sentiment Analysis Pipeline</strong>: 
               Fine-tuned BERT and XLNet on IMDb. Flask API + Docker deployment. 
               Real-time predictions with confidence scores.
               <a href="https://github.com/theAbyssOfTime2004/transformer_application" target="_blank">[GitHub]</a>
@@ -169,11 +169,11 @@
         <div class="content-block">
           <ul class="jl-list">
             <li>
-              <strong>This portfolio</strong> — 
+              <strong>This portfolio</strong>: 
               You're looking at it. Minimalist, monospace, earth tones.
             </li>
             <li>
-              Many smaller projects didn't make it here — 
+              Many smaller projects didn't make it here, 
               check <a href="https://github.com/theAbyssOfTime2004" target="_blank">GitHub</a> for more.
             </li>
           </ul>
