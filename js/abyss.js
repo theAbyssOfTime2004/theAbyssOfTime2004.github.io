@@ -295,13 +295,6 @@ const FIGURES = {
     line(c, 255, 5, [[56, 20], [68, 34], [72, 54], [72, 80]]);
     disc(c, 0, 38, 33, 3.6); bar(c, 255, 20, 88, 64, 8);
   },
-  // Focused, unfocused, drowsy.
-  wave(c) {
-    [[18, 8, 0.52], [50, 11, 0.27], [83, 10, 0.12]].forEach(([y, a, f], i) => {
-      const pts = []; for (let x = 3; x <= 97; x++) pts.push([x, y + Math.sin(x * f) * a]);
-      line(c, [255, 175, 105][i], 4, pts);
-    });
-  },
   // Positive, negative.
   mood(c) {
     ring(c, 245, 5, 28, 30, 23); disc(c, 255, 20, 25, 3.4); disc(c, 255, 36, 25, 3.4); ring(c, 255, 4.5, 28, 30, 12, 0.5, 2.65);
