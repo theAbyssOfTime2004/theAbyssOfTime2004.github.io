@@ -1,89 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Mai Đăng, data science graduate building ML, LLM agents and data pipelines.">
-  <meta name="author" content="Mai Đăng">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TheAbyssOfTime | Mai Dang</title>
+  <meta name="description" content="Mai Dang, data science graduate building ML, LLM agents and data pipelines.">
+  <meta name="author" content="Mai Dang">
+  <meta name="theme-color" content="#30253E">
   <link rel="canonical" href="https://theabyssoftime2004.github.io/">
 
-  <!-- Open Graph / link previews -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TheAbyssOfTime">
-  <meta property="og:title" content="TheAbyssOfTime | Mai Đăng">
-  <meta property="og:description" content="Mai Đăng, data science graduate building ML, LLM agents and data pipelines.">
+  <meta property="og:title" content="TheAbyssOfTime | Mai Dang">
+  <meta property="og:description" content="Mai Dang, data science graduate building ML, LLM agents and data pipelines.">
   <meta property="og:url" content="https://theabyssoftime2004.github.io/">
-  <meta name="twitter:card" content="summary">
-  <title>TheAbyssOfTime</title>
-  
-  <!-- Favicon -->
+  <meta property="og:image" content="https://theabyssoftime2004.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An eye drawn in text characters, above the name Mai Dang.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-  
-  <!-- Google Fonts -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- CSS -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@450..800&display=swap">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/abyss.js" defer></script>
+  <script src="js/live-chess.js" defer></script>
+  <script src="js/drone.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
-<body class="splash-page">
-  <!-- Splash Content -->
-  <main class="splash-container">
-    <!-- ASCII Art Eye -->
-    <pre class="ascii-art">
-      ７ｊ２ｔｂＺＥｄＺＺＺＺｂＬＳｔｋｃｖｉ，：　．，　　，７：ｒＬ：．．．，，，．　．　．．．
-      ｉｒＬ９９ＺｄＱＱＱ＠＠＠ｄｄＯＯｂＪ７：．　，．　．：ｖＵｔＵＬ：ｒｒｉ７７．．：，，．，
-      ｖｄｊＪ７Ｊ７Ｊｔｊ２Ｉｂ８ＣＪｏ２Ｊｒ，　　，．　．．．．：，，，ｉ：ｒ７７，，：：：，　
-      ｔＯ２ＳｋＵＵ７ｖｒｉ７７ｙＵｙ：：ｉ，　．　　　　　　　　　　　　　　　　．：７：：：：，
-      ＪｂＩＪ２ｋｊｙｖｒ：　　　　　　　　　　　　　　　　．　　．．，．，　　　　．ｉｒｉ：：，
-      ＣＣｖｖｉｉ，，．　　　　　　　　　．．．：ｉｉｊＩ２ｊＣ２ＣＳ２ｐｔｙｋｊｋｖｉ：ｉ：：．
-      ｔｐｒ：：，　　．．．．，，：ｒｒｖｏＵＵ２ＩｊＬｊＩｔＩｐＩｏＬｊｏｏＩＪＳｏＬ：：ｉ：，
-      ｋ２Ｊｒｒｉ：ｒｒｒＬｖｏｖｙｊＬｉｖｏｖ７７：　ＪＪｖｙＪｒ：ｒ２Ｊｙｙｙ７ｃｉｉｉＬｒ，
-      ＪＳｊｋｊＪｋＵＪｊｊｊｙｊ７ｒ：　　．，．　　　　　　，．　　ｒｋｏｒｒｃｖ７ｒｖ７ｃｒ：
-      ｊｄｙ７７７ｖｏＬＪｋ７：ｒｉ　　　　　　　　　　　　　　　　　：：，：ｒｔｃｒＬＪ７ｉ：，
-      ｔｐＵｏ７ｊｖｖｋｊｃ：　　　　　　　　　　　　　　　　　　　　　　　　ｉ，，ｉｉ：：ｒｉ：
-      ｔｄＪｏＪｙｊｏ２２ｒ　　　，．，．　　　ｏ，．．：，．　　　　　　　　　　　　：ｖ７ｉｒ：
-      ２Ｃｙ２ＵｔｋＥ２：．：ｒｔＰ：：ｏ．　　　，，．ｒＥｐｉ．　　　　　　　　ｉｊＵｖ７ｖｒ：
-      ｋＰＩＪｋｂＢｊ，：ＬｃＵ８８ｒ　．，．　，，　．ＪＳ２ＵｙＬ．　　．：７Ｃ２ｊＬｏｙｒｒ：
-      ＳＣｊＳＺＣｒ．，７ｖ７ｊＰＰＺｙ：，：．．．：ＰＳＩｔｐＲＯ，　．ｒＳｂｄＰｔＩｋｖＬ７：
-      ＳｂｐｄｂＵＣＢ＠ｐＳ２ｊｂｐｐＯｄ２７ｊｃ２９Ｅ８ＺＰＥ７：，，．：ｊＣｐｋＳＣＬｊ７ｒ：
-      Ｕ８ｐ２ＳｐＣＺＢＢＢＺ８ＯＱＯｂ８＠Ｑ９ｊｏＪ７，：７．　　ｖｃ７ｐＣｔＳＩｋＪｏｃ７ｃ，
-      ＣＣＣｐ２Ｐ９９ＳｂＩｔｔｖｔｒ：７：，ｖ：　：ｃ，　　ｉ７：ｃＪＳＵｄＯＩ９２ｔＬ７７ｒ　
-      Ｐｂ２Ｉ９Ｓｂ８９９ｄＣＣｐｔＬｒＵ：．ｒｋ：　７ＣＬ：７ｋＣ９ＰＺｉ，ｖｉｖｊＬＬｊｊｒ　
-      ＵＣＳＳＣｄＥｄＺｄｄＥｄｐｄ２Ｉ２ＪｃＳｔＳｙｔＳｋＣＰＣｂＥｂ７：．，，ｊｃｋｔｏ７ｉ　
-      ｔ２ｐ２ＣＣ９ＰＺｄＯｄ９ｄＺｄｂｂＥｂＯｂ９８ｂ８ｄｂｂｄｄｄｂ２ＰＬ：ｖＩｙｙｃｏｙ，　
-      ｙｄＳＳＩｐ９９ＥＺｂＥｂＰＥ８ｄｂ９ｂ９８ＯＺＰｄ８ＥｄＯＩＯＰ９９ｄ．Ｉｊｏ７７Ｊｉ　　
-      ＬＺ９９ＰＥ８ＱＱ＠Ｑ＠ＢＢＺＱ８ＱＢＺＺ８＠ＲＺ８ＺＲ８Ｅ８ＲＥＺｄ９ＩｔＰ２ｋｋｔ．　
-    </pre>
-    
-    <!-- Logo -->
-    <div class="splash-logo">
-      <h1 class="logo-text-minimal">TheAbyssOfTime</h1>
-    </div>
-    
-    <!-- Tagline -->
-    <p class="splash-tagline-minimal">
-      Developer • Data • AI/ML
-    </p>
-    
-    <!-- Enter Button -->
-    <a href="about.html" class="enter-btn-minimal" id="enterBtn">Enter</a>
-    
-    <!-- Social Links -->
-    <div class="splash-social-minimal">
-      <a href="https://github.com/theAbyssOfTime2004" target="_blank">GitHub</a>
-      <span class="dot">·</span>
-      <a href="https://www.linkedin.com/in/mai-%C4%91%C4%83ng-124b13302/" target="_blank">LinkedIn</a>
-      <span class="dot">·</span>
-      <a href="mailto:maidang.forwork@gmail.com">Email</a>
-    </div>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="index.html">TheAbyssOfTime</a>
+    <nav aria-label="Main">
+      <a href="Projects/index.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="#contact">Contact</a>
+      <button class="sound" type="button" data-sound aria-pressed="false" hidden><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sound-label">Sound</span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="dive" data-dive>
+      <div class="stage">
+        <canvas class="eye" data-eye="hero" role="img" aria-label="A large eye drawn in text characters. It follows your cursor, and scrolling takes you through its pupil."></canvas>
+        <div class="hero-text">
+          <h1>Mai Dang</h1>
+          <div>
+            <p>Data science graduate building ML, LLM agents and data pipelines.</p>
+            <div class="actions">
+              <a class="button" href="#work">See the work</a>
+              <a href="https://github.com/theAbyssOfTime2004" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/mai-%C4%91%C4%83ng-124b13302/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+          </div>
+        </div>
+        <p class="inside">I train models, build pipelines, and occasionally break things in the process.</p>
+      </div>
+    </section>
+
+    <article class="thesis" id="work">
+      <h2>Test-time SDPO for code generation</h2>
+      <div class="versus">
+        <figure class="zero">
+          <div aria-hidden="true">0</div>
+          <figcaption>What a model usually learns from: one number.</figcaption>
+        </figure>
+        <figure class="trace">
+          <pre><code><span class="dim">attempt 1</span>
+def second_largest(xs):
+    return sorted(xs)[-2]
+
+<mark>test 3 failed</mark>
+  input     [7, 7, 5]
+  expected  5
+  got       7
+
+<span class="dim">attempt 2</span>
+def second_largest(xs):
+    return sorted(<mark>set(xs)</mark>)[-2]</code></pre>
+          <figcaption>What mine reads: why it was wrong. (A small example, not a real run.)</figcaption>
+        </figure>
+      </div>
+      <div class="thesis-text">
+        <p>My B.Sc. thesis extends Self-Distillation Policy Optimization to test time, so the model keeps learning from runtime errors and failing tests while it solves the problem.</p>
+        <a class="go" href="https://github.com/theAbyssOfTime2004/thesis-ttt-sdpo" target="_blank" rel="noopener">See the thesis code</a>
+      </div>
+    </article>
+
+    <article class="lichess">
+      <div class="wall before">
+        <div class="lines" data-minutes="75" aria-hidden="true"></div>
+        <p><b>75 min</b> to parse a month of chess</p>
+      </div>
+      <div class="wall after">
+        <div class="lines" data-minutes="4" aria-hidden="true"></div>
+        <p><b>4 min</b> after sharding it with PySpark</p>
+      </div>
+      <figure class="live" data-live>
+        <p class="player" data-top><b></b><time></time></p>
+        <canvas role="img" aria-label="Chess board drawn in letters, following a live game"></canvas>
+        <p class="player" data-bottom><b></b><time></time></p>
+        <figcaption><span data-note></span> <button type="button" data-toggle hidden></button></figcaption>
+      </figure>
+      <div class="lichess-text">
+        <h2>Lichess Feature Store</h2>
+        <p>Every line of chess here is about one minute of waiting. The rest of the project turns those games into features a model can trust: nothing from the future leaks into the past, the latest values are served from Redis, and an anomaly detector looks for cheats.</p>
+        <a class="go" href="https://github.com/theAbyssOfTime2004/lichess-feature-store" target="_blank" rel="noopener">See the pipeline</a>
+      </div>
+    </article>
+
+    <article class="shiki">
+      <div>
+        <h2>Shiki, an agent that asks first</h2>
+        <p>It turns business requests into drafts checked against company data. Reading is automatic. Anything with a side effect stops and waits for a person, and the server enforces that, not the prompt. Work in progress.</p>
+        <a class="go" href="https://github.com/theAbyssOfTime2004/Simple_Business_AI_Agent" target="_blank" rel="noopener">See Shiki</a>
+      </div>
+      <div class="request" data-approval>
+        <canvas data-figure="wait" data-cell="7" aria-hidden="true"></canvas>
+        <div>
+          <p class="request-title">Shiki wants to send an email.</p>
+          <p class="status" data-status role="status">pending_approval</p>
+          <div data-ask><button type="button" class="button" data-approve>Approve</button> <button type="button" class="quiet" data-reject>Reject</button></div>
+          <button type="button" class="quiet" data-again hidden>Ask me again</button>
+        </div>
+      </div>
+    </article>
+
+    <p class="all"><a class="button" href="Projects/index.html">All projects</a></p>
+
+    <section class="sisyphus" data-boulder aria-label="About">
+      <div class="hill" aria-hidden="true"></div>
+      <canvas class="rock" aria-hidden="true"></canvas>
+      <blockquote>Sisyphus never owned the boulder. That’s the part Camus left out.</blockquote>
+      <p><a href="about.html">More about me</a>, including the drone music and the games.</p>
+    </section>
   </main>
 
-  <!-- JavaScript -->
-  <script src="js/main.js"></script>
+  <footer class="end" id="contact">
+    <h2>Say something back.</h2>
+    <p class="mail">
+      <a href="mailto:maidang.forwork@gmail.com">maidang.forwork@gmail.com</a>
+      <button type="button" data-copy="maidang.forwork@gmail.com" aria-live="polite" hidden>Copy email</button>
+    </p>
+    <canvas class="end-eye" data-eye="end" aria-hidden="true"></canvas>
+    <div class="end-foot">
+      <p>© 2026 TheAbyssOfTime</p>
+      <ul>
+        <li><a href="https://github.com/theAbyssOfTime2004" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mai-%C4%91%C4%83ng-124b13302/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,74 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Blog by Mai Đăng.">
-  <meta name="author" content="Mai Đăng">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | TheAbyssOfTime</title>
+  <meta name="description" content="Blog by Mai Dang.">
+  <meta name="author" content="Mai Dang">
+  <meta name="theme-color" content="#30253E">
   <link rel="canonical" href="https://theabyssoftime2004.github.io/Blog/index.html">
 
-  <!-- Open Graph / link previews -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TheAbyssOfTime">
   <meta property="og:title" content="Blog | TheAbyssOfTime">
-  <meta property="og:description" content="Blog by Mai Đăng.">
+  <meta property="og:description" content="Blog by Mai Dang.">
   <meta property="og:url" content="https://theabyssoftime2004.github.io/Blog/index.html">
-  <meta name="twitter:card" content="summary">
-  <title>Blog | TheAbyssOfTime</title>
-  
-  <!-- Favicon -->
+  <meta property="og:image" content="https://theabyssoftime2004.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An eye drawn in text characters, above the name Mai Dang.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
-  <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-  
-  <!-- Google Fonts -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- CSS -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@450..800&display=swap">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/abyss.js" defer></script>
 </head>
 <body>
-  <div class="page-wrapper">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-logo">
-        <h1><a href="../index.html">TheAbyssOfTime</a></h1>
-      </div>
-      
-      <nav class="sidebar-nav">
-        <a href="../about.html" class="nav-link">About</a>
-        <a href="../Projects/index.html" class="nav-link">Projects</a>
-        <a href="index.html" class="nav-link active">Blog</a>
-      </nav>
-    </aside>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../index.html">TheAbyssOfTime</a>
+    <nav aria-label="Main">
+      <a href="../Projects/index.html">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- Blog Section -->
-      <section class="section">
-        <h2 class="section-header-jl">BLOG :</h2>
-        <div class="content-block">
-          <p>
-            Writing coming soon. Maybe about ML, maybe about random things I find interesting.
-          </p>
-          <p>
-            In the meantime, check out my <a href="../Projects/index.html">projects</a> 
-            or find me on <a href="https://github.com/theAbyssOfTime2004" target="_blank">GitHub</a>.
-          </p>
-        </div>
-      </section>
+  <main id="main" class="page">
+    <h1>Blog</h1>
+    <p class="lead">Writing coming soon. Maybe about ML, maybe about random things I find interesting.</p>
+    <p class="lead">In the meantime, check out my <a href="../Projects/index.html">projects</a> or find me on <a href="https://github.com/theAbyssOfTime2004" target="_blank" rel="noopener">GitHub</a>.</p>
+  </main>
 
-      <!-- Footer -->
-      <footer class="footer-minimal">
-        <p>© 2026 TheAbyssOfTime</p>
-      </footer>
-    </main>
-  </div>
-
-  <!-- JavaScript -->
-  <script src="../js/main.js"></script>
+  <footer class="end" id="contact">
+    <h2>Say something back.</h2>
+    <p class="mail">
+      <a href="mailto:maidang.forwork@gmail.com">maidang.forwork@gmail.com</a>
+      <button type="button" data-copy="maidang.forwork@gmail.com" aria-live="polite" hidden>Copy email</button>
+    </p>
+    <canvas class="end-eye" data-eye="end" aria-hidden="true"></canvas>
+    <div class="end-foot">
+      <p>© 2026 TheAbyssOfTime</p>
+      <ul>
+        <li><a href="https://github.com/theAbyssOfTime2004" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mai-%C4%91%C4%83ng-124b13302/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

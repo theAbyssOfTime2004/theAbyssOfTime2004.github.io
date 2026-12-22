@@ -1,203 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Projects by Mai Đăng: LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
-  <meta name="author" content="Mai Đăng">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | TheAbyssOfTime</title>
+  <meta name="description" content="Projects by Mai Dang: LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
+  <meta name="author" content="Mai Dang">
+  <meta name="theme-color" content="#30253E">
   <link rel="canonical" href="https://theabyssoftime2004.github.io/Projects/index.html">
 
-  <!-- Open Graph / link previews -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="TheAbyssOfTime">
   <meta property="og:title" content="Projects | TheAbyssOfTime">
-  <meta property="og:description" content="Projects by Mai Đăng: LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
+  <meta property="og:description" content="Projects by Mai Dang: LLM agents, RL for code generation, VQA, face liveness, lakehouse feature store.">
   <meta property="og:url" content="https://theabyssoftime2004.github.io/Projects/index.html">
-  <meta name="twitter:card" content="summary">
-  <title>Projects | TheAbyssOfTime</title>
-  
-  <!-- Favicon -->
+  <meta property="og:image" content="https://theabyssoftime2004.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="An eye drawn in text characters, above the name Mai Dang.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" type="image/x-icon" href="../favicon.ico">
-  <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-  
-  <!-- Google Fonts -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  
-  <!-- CSS -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Montserrat:wght@450..800&display=swap">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/abyss.js" defer></script>
 </head>
 <body>
-  <div class="page-wrapper">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="sidebar-logo">
-        <h1><a href="../index.html">TheAbyssOfTime</a></h1>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <a class="brand" href="../index.html">TheAbyssOfTime</a>
+    <nav aria-label="Main">
+      <a href="../Projects/index.html" aria-current="page">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page">
+    <h1>Projects</h1>
+    <p class="lead">Common stack: Python, PyTorch, Hugging Face, LangGraph, LlamaIndex, FastAPI, Streamlit, PySpark, Delta Lake, Kafka, Airflow, Redis, Docker, Terraform, Git.</p>
+    <div class="work">
+      <div>
+        <section class="group">
+          <h2>Research</h2>
+          <article class="item" data-shape="loop">
+            <h3>Test-time SDPO for code generation</h3>
+            <p>B.Sc. thesis. Extends Self-Distillation Policy Optimization to test time for LLM code generation: the model learns from rich execution feedback (runtime errors, failing tests) instead of a single scalar reward.</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/thesis-ttt-sdpo" target="_blank" rel="noopener">GitHub<span class="sr"> repository for Test-time SDPO for code generation</span></a></p>
+          </article>
+          <article class="item" data-shape="halves">
+            <h3>Latent Manifold Detector</h3>
+            <p>Training-free AI-generated image detector using the VAE reconstruction error gap. Based on the ReGap paper: computes Δe between original and structurally edited images (inpainting, semantic edits). SDXL inpaint pipeline, MSE/LPIPS metrics, Streamlit UI with heatmap visualization.</p>
+            <p class="links">Private repo</p>
+          </article>
+        </section>
+
+        <section class="group">
+          <h2>Agents and LLMs</h2>
+          <article class="item" data-shape="approve">
+            <h3>Shiki, an approval-gated business agent</h3>
+            <p>LangGraph agent that turns business requests (sales reports, lead follow-ups) into verified drafts from company data. Server-enforced tool permissions via an MCP tool server, PII masking, prompt-injection guardrails, human-in-the-loop approval for every side-effecting action, and an eval suite. Work in progress.</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/Simple_Business_AI_Agent" target="_blank" rel="noopener">GitHub<span class="sr"> repository for Shiki, an approval-gated business agent</span></a></p>
+          </article>
+          <article class="item" data-shape="table">
+            <h3>DataMate, for Zalo AI Challenge 2026</h3>
+            <p>Offline question-answering agent over messy Vietnamese shop data (CSV, Excel, SQLite).</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/DataMate" target="_blank" rel="noopener">GitHub<span class="sr"> repository for DataMate, for Zalo AI Challenge 2026</span></a></p>
+          </article>
+          <article class="item" data-shape="chat">
+            <h3>Multi-Modal AI Chat</h3>
+            <p>FastAPI backend supporting 3 modes: text chat, image analysis (GPT-4o-mini vision), and CSV data analysis via LlamaIndex PandasQueryEngine. Redis for conversation persistence. Natural language to Pandas operations.</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/AI_Chat_Application" target="_blank" rel="noopener">GitHub<span class="sr"> repository for Multi-Modal AI Chat</span></a></p>
+          </article>
+        </section>
+
+        <section class="group">
+          <h2>Vision and multimodal</h2>
+          <article class="item" data-shape="graph">
+            <h3>Fact-based VQA on Qwen3-VL</h3>
+            <p>LoRA fine-tuning and evaluation of Qwen3-VL-8B on FVQA, where each question is grounded in a real knowledge graph (<strong>225k DBpedia / ConceptNet / WebChild triples</strong>) traversed with BFS / shortest-path instead of embedding retrieval.</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/Vi-VQA" target="_blank" rel="noopener">GitHub<span class="sr"> repository for Fact-based VQA on Qwen3-VL</span></a></p>
+          </article>
+          <article class="item" data-shape="face">
+            <h3>Face Liveness Detection</h3>
+            <p>Multi-stage anti-spoofing pipeline: quality gate (blur, head pose), SCRFD face detection and alignment, then an ensemble of a global branch (MiniFASNetV2) and a pixel-wise local branch (DeepPixBiS), with optional blink detection for video. ONNX inference.</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/face-spoofing-detection" target="_blank" rel="noopener">GitHub<span class="sr"> repository for Face Liveness Detection</span></a></p>
+          </article>
+        </section>
+
+        <section class="group">
+          <h2>Data engineering</h2>
+          <article class="item" data-shape="knight">
+            <h3>Lichess Feature Store</h3>
+            <p>End-to-end lakehouse + feature store on the Lichess open database: Delta Lake medallion layers on MinIO, Trino, point-in-time-correct features, Redis online store behind a FastAPI feature API, Kafka streaming, IsolationForest cheat detection. Airflow, Terraform, GKE, Prometheus + Grafana. Sharded PySpark PGN parsing cut a monthly dump from <strong>~75 min to ~4 min.</strong></p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/lichess-feature-store" target="_blank" rel="noopener">GitHub<span class="sr"> repository for Lichess Feature Store</span></a></p>
+          </article>
+        </section>
+
+        <section class="group">
+          <h2>ML and data</h2>
+          <article class="item" data-shape="wave">
+            <h3>EEG Mental State Classification</h3>
+            <p>ML pipeline for classifying EEG signals to detect driver mental states (focused / unfocused / drowsy). CNN, SVM, XGBoost comparison. <strong>86.78% accuracy.</strong></p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/eeg_data_classification" target="_blank" rel="noopener">GitHub<span class="sr"> repository for EEG Mental State Classification</span></a></p>
+          </article>
+          <article class="item" data-shape="mood">
+            <h3>Sentiment Analysis Pipeline</h3>
+            <p>Fine-tuned BERT and XLNet on IMDb. Flask API + Docker deployment. Real-time predictions with confidence scores.</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/transformer_application" target="_blank" rel="noopener">GitHub<span class="sr"> repository for Sentiment Analysis Pipeline</span></a></p>
+          </article>
+        </section>
+
+        <section class="group">
+          <h2>Other</h2>
+          <article class="item" data-shape="eye">
+            <h3>This portfolio</h3>
+            <p>You’re looking at it. It’s looking back.</p>
+            <p class="links"><a href="https://github.com/theAbyssOfTime2004/theAbyssOfTime2004.github.io" target="_blank" rel="noopener">GitHub<span class="sr"> repository for This portfolio</span></a></p>
+          </article>
+        </section>
+        <p class="lead">Many smaller projects didn’t make it here. Check <a href="https://github.com/theAbyssOfTime2004" target="_blank" rel="noopener">GitHub</a> for more.</p>
       </div>
-      
-      <nav class="sidebar-nav">
-        <a href="../about.html" class="nav-link">About</a>
-        <a href="index.html" class="nav-link active">Projects</a>
-      </nav>
-    </aside>
+      <div class="work-figure" aria-hidden="true"><canvas id="index-figure" data-figure="eye" data-cell="8"></canvas></div>
+    </div>
+  </main>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- RESEARCH Section -->
-      <section class="section">
-        <h2 class="section-header-jl">RESEARCH / THESIS :</h2>
-        <div class="content-block">
-          <ul class="jl-list">
-            <li>
-              <strong>Test-time SDPO for Code Generation (B.Sc. thesis)</strong>: 
-              Extends Self-Distillation Policy Optimization to test time for LLM code generation:
-              the model learns from rich execution feedback (runtime errors, failing tests) instead of a single scalar reward.
-              <a href="https://github.com/theAbyssOfTime2004/thesis-ttt-sdpo" target="_blank">[GitHub]</a>
-            </li>
-            <li>
-              <strong>Latent Manifold Detector</strong>: 
-              Training-free AI-generated image detector using VAE reconstruction error gap.
-              Based on the ReGap paper: computes Δe between original and structurally edited images 
-              (inpainting, semantic edits). SDXL inpaint pipeline, MSE/LPIPS metrics. 
-              Streamlit UI with heatmap visualization.
-              <em>(private repo)</em>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- AGENTS / LLM Section -->
-      <section class="section">
-        <h2 class="section-header-jl">AGENTS / LLM :</h2>
-        <div class="content-block">
-          <ul class="jl-list">
-            <li>
-              <strong>Shiki (Approval-gated Business Agent)</strong>: 
-              LangGraph agent that turns business requests (sales reports, lead follow-ups) into verified drafts from company data.
-              Server-enforced tool permissions via an MCP tool server, PII masking, prompt-injection guardrails,
-              human-in-the-loop approval for every side-effecting action, and an eval suite. <em>Work in progress.</em>
-              <a href="https://github.com/theAbyssOfTime2004/Simple_Business_AI_Agent" target="_blank">[GitHub]</a>
-            </li>
-            <li>
-              <strong>Viettel AI Race (PDF Parsing &amp; Document QnA)</strong>: 
-              Layout-aware OCR pipeline (Dots.OCR) converting PDFs to structured Markdown with tables and formulas,
-              bbox-guided table/image merging, plus a RAG pipeline answering questions over the parsed documents.
-              <em>~85% on the private test</em>.
-              <a href="https://github.com/theAbyssOfTime2004/Viettel-AI-Race" target="_blank">[GitHub]</a>
-            </li>
-            <li>
-              <strong>DataMate (Zalo AI Challenge 2026)</strong>: 
-              Offline question-answering agent over messy Vietnamese shop data (CSV, Excel, SQLite).
-              <a href="https://github.com/theAbyssOfTime2004/DataMate" target="_blank">[GitHub]</a>
-            </li>
-            <li>
-              <strong>Multi-Modal AI Chat</strong>: 
-              FastAPI backend supporting 3 modes: text chat, image analysis (GPT-4o-mini vision), 
-              and CSV data analysis via LlamaIndex PandasQueryEngine.
-              Redis for conversation persistence. Natural language → Pandas operations.
-              <a href="https://github.com/theAbyssOfTime2004/AI_Chat_Application" target="_blank">[GitHub]</a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- VISION Section -->
-      <section class="section">
-        <h2 class="section-header-jl">VISION / MULTIMODAL :</h2>
-        <div class="content-block">
-          <ul class="jl-list">
-            <li>
-              <strong>Fact-based VQA on Qwen3-VL</strong>: 
-              LoRA fine-tuning and evaluation of Qwen3-VL-8B on FVQA, where each question is grounded in a real
-              knowledge graph (225k DBpedia / ConceptNet / WebChild triples) traversed with BFS / shortest-path instead of embedding retrieval.
-              <a href="https://github.com/theAbyssOfTime2004/Vi-VQA" target="_blank">[GitHub]</a>
-            </li>
-            <li>
-              <strong>Face Liveness Detection</strong>: 
-              Multi-stage anti-spoofing pipeline: quality gate (blur, head pose) → SCRFD face detection &amp; alignment →
-              ensemble of a global branch (MiniFASNetV2) and a pixel-wise local branch (DeepPixBiS), with optional blink detection for video. ONNX inference.
-              <a href="https://github.com/theAbyssOfTime2004/face-spoofing-detection" target="_blank">[GitHub]</a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- DATA ENGINEERING Section -->
-      <section class="section">
-        <h2 class="section-header-jl">DATA ENGINEERING :</h2>
-        <div class="content-block">
-          <ul class="jl-list">
-            <li>
-              <strong>Lichess Feature Store</strong>: 
-              End-to-end lakehouse + feature store on the Lichess open database: Delta Lake medallion layers on MinIO, Trino,
-              point-in-time-correct features, Redis online store behind a FastAPI feature API, Kafka streaming,
-              IsolationForest cheat detection. Airflow, Terraform, GKE, Prometheus + Grafana.
-              Sharded PySpark PGN parsing cut a monthly dump from <em>~75 min → ~4 min</em>.
-              <a href="https://github.com/theAbyssOfTime2004/lichess-feature-store" target="_blank">[GitHub]</a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- ML / DATA Section -->
-      <section class="section">
-        <h2 class="section-header-jl">ML / DATA :</h2>
-        <div class="content-block">
-          <ul class="jl-list">
-            <li>
-              <strong>EEG Mental State Classification</strong>: 
-              ML pipeline for classifying EEG signals to detect driver mental states (focused / unfocused / drowsy). 
-              CNN, SVM, XGBoost comparison. <em>86.78% accuracy</em>.
-              <a href="https://github.com/theAbyssOfTime2004/eeg_data_classification" target="_blank">[GitHub]</a>
-            </li>
-            <li>
-              <strong>Sentiment Analysis Pipeline</strong>: 
-              Fine-tuned BERT and XLNet on IMDb. Flask API + Docker deployment. 
-              Real-time predictions with confidence scores.
-              <a href="https://github.com/theAbyssOfTime2004/transformer_application" target="_blank">[GitHub]</a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- OTHER Section -->
-      <section class="section">
-        <h2 class="section-header-jl">OTHER :</h2>
-        <div class="content-block">
-          <ul class="jl-list">
-            <li>
-              <strong>This portfolio</strong>: 
-              You're looking at it. Minimalist, monospace, earth tones.
-            </li>
-            <li>
-              Many smaller projects didn't make it here, 
-              check <a href="https://github.com/theAbyssOfTime2004" target="_blank">GitHub</a> for more.
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <!-- STACK Section -->
-      <section class="section">
-        <h2 class="section-header-jl">COMMON STACK :</h2>
-        <div class="content-block">
-          <p class="stack-text">
-            Python, PyTorch, Hugging Face, LangGraph, LlamaIndex, FastAPI, Streamlit, PySpark, Delta Lake, Kafka, Airflow, Redis, Docker, Terraform, Git
-          </p>
-        </div>
-      </section>
-
-      <!-- Footer -->
-      <footer class="footer-minimal">
-        <p>© 2026 TheAbyssOfTime</p>
-      </footer>
-    </main>
-  </div>
-
-  <!-- JavaScript -->
-  <script src="../js/main.js"></script>
+  <footer class="end" id="contact">
+    <h2>Say something back.</h2>
+    <p class="mail">
+      <a href="mailto:maidang.forwork@gmail.com">maidang.forwork@gmail.com</a>
+      <button type="button" data-copy="maidang.forwork@gmail.com" aria-live="polite" hidden>Copy email</button>
+    </p>
+    <canvas class="end-eye" data-eye="end" aria-hidden="true"></canvas>
+    <div class="end-foot">
+      <p>© 2026 TheAbyssOfTime</p>
+      <ul>
+        <li><a href="https://github.com/theAbyssOfTime2004" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/mai-%C4%91%C4%83ng-124b13302/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
