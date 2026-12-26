@@ -150,6 +150,28 @@ html:not(.moves) .hero-text { margin-top: 0; }
 .status { min-height: 5rem; margin-top: .6rem; font: 500 .9375rem/1.6 var(--mono); color: var(--khaki); }
 .all { padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter); max-width: none; }
 
+/* ---------- Side projects ---------- */
+.side-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  margin-inline: var(--gutter);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.side-work h2 { color: var(--khaki); font-size: 1.125rem; letter-spacing: 0; }
+.side-work h3 { margin-top: 1rem; font-size: clamp(2rem, 4.5vw, 4rem); }
+.side-work p { color: var(--soft); margin-top: 1rem; max-width: 48ch; }
+.side-work strong { color: var(--paper); }
+.side-work canvas { justify-self: center; width: min(100%, 26rem); aspect-ratio: 1; }
+.group#side-projects { scroll-margin-top: clamp(2rem, 15vh, 10rem); }
+.orbit-links { display: flex; flex-wrap: wrap; gap: 0 1.35rem; }
+@media (max-width: 48rem) {
+  .side-work { grid-template-columns: minmax(0, 1fr); }
+  .side-work canvas { width: min(100%, 19rem); }
+}
+
 /* ---------- Home: Sisyphus ---------- */
 .sisyphus { --rise: 52%; position: relative; min-height: min(100svh, 62rem); padding: var(--band) var(--gutter); overflow: hidden; background: var(--lilac); color: var(--ink); }
 .sisyphus blockquote { position: relative; max-width: 17ch; font-size: clamp(2.1rem, 6vw, 5.25rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }

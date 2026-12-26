@@ -279,6 +279,32 @@ const FIGURES = {
     line(c, 200, 4, [p[0], p[1], p[3], p[5]]);
     p.forEach(([x, y], i) => disc(c, [0, 1, 3, 5].includes(i) ? 255 : 120, x, y, [0, 5].includes(i) ? 9 : 6));
   },
+  // Three faces of a 4×4 cube, with a pair of paths around it.
+  orbit(c) {
+    const strand = (offset, weight) => {
+      c.beginPath();
+      c.moveTo(12, 92 + offset);
+      c.bezierCurveTo(-27, 61 + offset, 121, 29 + offset, 86, 7 + offset);
+      c.strokeStyle = g(weight);
+      c.lineWidth = 1.3;
+      c.stroke();
+    };
+    [-4, 0, 4].forEach((offset) => strand(offset, offset ? 85 : 180));
+    disc(c, 255, 6, 79, 3.5);
+    disc(c, 230, 91, 20, 3.5);
+    const face = (origin, u, v, tone) => {
+      c.save();
+      c.transform(u[0], u[1], v[0], v[1], origin[0], origin[1]);
+      bar(c, 0, 0, 0, 40, 40);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+        bar(c, tone + 34 * hash(i, j), 10 * i + 1.2, 10 * j + 1.2, 7.6, 7.6);
+      }
+      c.restore();
+    };
+    face([50, 9], [.84, .46], [-.84, .46], 215);
+    face([16.4, 27.4], [.84, .46], [0, 1.04], 145);
+    face([50, 45.8], [.84, -.46], [0, 1.04], 80);
+  },
   // Face, aligned and measured.
   face(c) {
     c.fillStyle = g(105); c.beginPath(); c.ellipse(50, 50, 27, 36, 0, 0, 7); c.fill();
